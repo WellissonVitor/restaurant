@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Bootstrap link para CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+        <!-- Bootstrap icon -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+        <!-- Montserrat Font Import -->
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <!-- Link CSS -->
+        <link rel="stylesheet" href="static/styles.css">
+        <title>Tangará ES | {% block title %}{% endblock %}</title>
+    </head>
+
+    <body class="d-flex flex-column min-vh-100 mt-1 background-img">
+        <!-- Área de navegação -->
+        <nav class="bg-black bg-gradient bg-opacity-75 fixed-top navbar navbar-expand-lg navbar-dark nav-underline">
+            <div class="container-xxl">
+                <a class="navbar-brand" href="/"><img class="img-fluid" src="static/logo-tangara-nobg.png" alt="Logo do Tangará" height="60" width="180"></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Nav se estiver logado como administrador -->
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.is_admin() %}
+                            <ul class="navbar-nav ms-auto mt-2">
+                                <li class="nav-item">
+                                    <a class="nav-link text-white logo-weight-spacing" href="administrativo">ADMINISTRATIVO</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white logo-weight-spacing" href="excluir_evento">EXCLUIR EVENTO</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white logo-weight-spacing" href="excluir_depoimento">EXCLUIR DEPOIMENTO</a>
+                                </li>
+
+                                <!-- Menu Dropdown para celular -->
+                                <li class="nav-item">
+                                    <button class="nav-link logo-weight-spacing" type="button" data-bs-toggle="dropdown">
+                                        <i class="d-none d-lg-block bi bi-person-circle text-white"></i>
+                                        <span class="d-block d-lg-none text-white logo-weight-spacing no-wrap">MINHA CONTA</span>
+                                    </button>
+                                    <div class="dropdown">
+                                        <div class="dropdown-menu dropdown-menu-end dropdown-menu-dark px-4 py-5 dropdown-width fullscreen-mobile">
+                                            <div class="d-flex ms-auto">
+                                                <button type="button" class="ms-auto d-block d-lg-none bg-transparent border-0" data-bs-toggle="dropdown">
+                                                    <i class="bi bi-x-lg text-white"></i>
+                                                </button>
+                                            </div>
+                                            <div class="dropdown-item text-white">
+                                                <a class="text-white nav-link" href="trocar_senha"> Trocar Senha</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="btn btn-outline-light logo-weight-spacing ms-1" href="logout">LOGOUT</a>
+                                </li>
+                            </ul>
+                        {% else %}
+
+                            <!-- Se estiver logado como usuário comum -->
+                            <ul class="navbar-nav ms-auto mt-2">
+                                <li class="nav-item">
+                                    <a class="nav-link text-white logo-weight-spacing" href="#">CARDÁPIO</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white logo-weight-spacing" href="#ondeestamos">ONDE ESTAMOS</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white logo-weight-spacing" href="#eventos">EVENTOS</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white logo-weight-spacing" href="ambiente">FAZER RESERVA</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white logo-weight-spacing" href="#">GIFT CARD</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white logo-weight-spacing" href="#">DELIVERY</a>
+                                </li>
+
+                                <!-- Menu Dropdown para celular -->
+                                <li class="nav-item">
+                                    <button class="nav-link logo-weight-spacing" type="button" data-bs-toggle="dropdown">
+                                        <i class="d-none d-lg-block bi bi-person-circle text-white"></i>
+                                        <span class="d-block d-lg-none text-white logo-weight-spacing no-wrap">MINHA CONTA</span>
+                                    </button>
+                                    <div class="dropdown">
+                                        <div class="dropdown-menu dropdown-menu-end dropdown-menu-dark px-4 py-5 dropdown-width fullscreen-mobile">
+                                            <div class="d-flex ms-auto">
+                                                <button type="button" class="ms-auto d-block d-lg-none bg-transparent border-0" data-bs-toggle="dropdown">
+                                                    <i class="bi bi-x-lg text-white"></i>
+                                                </button>
+                                            </div>
+                                            <div class="dropdown-item text-white">
+                                                <a class="text-white nav-link" href="trocar_senha"> Trocar Senha</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="btn btn-outline-light logo-weight-spacing ms-1" href="logout">LOGOUT</a>
+                                </li>
+                            </ul>
+                        {% endif %}
+                    {% else %}
+
+                    <!-- Se estiver deslogado -->
+                    <ul class="navbar-nav ms-auto mt-2">
+                        <li class="nav-item">
+                            <a class="nav-link text-white logo-weight-spacing" href="#">CARDÁPIO</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white logo-weight-spacing" href="#ondeestamos">ONDE ESTAMOS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white logo-weight-spacing" href="#eventos">EVENTOS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white logo-weight-spacing" href="ambiente">FAZER RESERVA</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white logo-weight-spacing" href="#">GIFT CARD</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white logo-weight-spacing" href="#">DELIVERY</a>
+                        </li>
+
+                        <!-- Botão de login -->
+                        <li class="nav-item">
+                            <!-- Menu dropdown para celular -->
+                            <button type="button" class="btn btn-outline-light logo-weight-spacing dropdown-toggle" data-bs-toggle="dropdown">
+                                LOGIN
+                            </button>
+                            <div class="dropdown">
+                                <div class="dropdown-menu dropdown-menu-end dropdown-menu-dark px-4 py-5 dropdown-width fullscreen-mobile">
+                                    <div class="d-flex ms-auto">
+                                        <button type="button" class="ms-auto d-block d-lg-none bg-transparent border-0" data-bs-toggle="dropdown">
+                                            <i class="bi bi-x-lg text-white"></i>
+                                        </button>
+                                    </div>
+                                    <form id="login-form" action="{{ url_for('login') }}" method="POST" novalidate>
+                                        {{ form_login.hidden_tag() }}
+                                        <div class="mb-3">
+                                            {{ form_login.email.label(class="form-label") }}
+                                            {{ form_login.email(id="email", class="form-control", placeholder="Digite seu email") }}
+                                            {% for error in form_login.email.errors %}
+                                                <div id="mensagem" class="text-danger">{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                        <div class="mb-3">
+                                            {{ form_login.senha.label(class="form-label") }}
+                                            {{ form_login.senha(id="senha", class="form-control", placeholder="Digite sua senha") }}
+                                            {% for error in form_login.senha.errors %}
+                                                <div id="mensagem" class="text-danger">{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="form-check">
+                                                {{ form_login.lembrar(class="form-check-input") }}
+                                                {{ form_login.lembrar.label(class="form-check-label") }}
+                                            </div>
+                                        </div>
+                                        {{ form_login.submit(class="btn btn-dark") }}
+                                    </form>
+                                    <div id="mensagem" style="margin-top: 10px;"></div>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item text-white" href="registro">Novo aqui? Registrar</a>
+                                    <a class="dropdown-item text-white" href="#">Esqueci minha senha</a>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+        <!-- Mostra mensagem de erro ao tentar entrar em página com acesso restrito -->
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% if mensagens %}
+                <div id="mensagem-flash" class="w-100 text-center mensagem-flash">
+                    <div class="alert alert-{{ mensagens[0][0] }} alert-dismissible show m-auto alert-width" role="alert">
+                        {{ mensagens[0][1] }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                    </div>
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Corpo principal -->
+        <main class="p-0">
+            {% block main %}{% endblock %}
+        </main>
+
+        <!-- Rodapé -->
+        <footer class="bg-black bg-gradient text-white mt-auto py-4 text-center">
+            <div class="container-xxl">
+                Todos os direitos reservados
+            </div>
+        </footer>
+
+    <!--Bootstrap link para JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+
+    <!-- JS Tradicional -->
+    <script>
+
+        // Mostra mensagens de erro em tentativas de login
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            const csrfToken = document.querySelector('input[name="csrf_token"]').value;
+
+            fetch('/login', {
+                method: 'POST',
+                headers: { 
+                    'Accept': 'application/json',
+                    'X-CSRFToken': csrfToken
+                },
+                body: formData,
+                credentials: 'same-origin'
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Limpa mensagens anteriores
+                document.querySelectorAll(".text-danger").forEach(el => el.remove());
+
+                if (data.status === 'success') {
+                    const msgDiv = document.getElementById('mensagem');
+                    msgDiv.innerText = data.message;
+                    msgDiv.className = 'alert alert-success';
+                    setTimeout(() => window.location.reload(), 1000);
+                } else {
+                    // Se vier erro simples (ex: email/senha incorretos)
+                    if (data.message) {
+                        const msgDiv = document.getElementById('mensagem');
+                        msgDiv.innerText = data.message;
+                        msgDiv.className = 'alert alert-danger';
+                    }
+
+                    // Se vier erros por campo (WTForms)
+                    if (data.errors) {
+                        for (const [field, msgs] of Object.entries(data.errors)) {
+                            const input = document.getElementById(field);
+                            if (input) {
+                                msgs.forEach(msg => {
+                                    const errorDiv = document.createElement("div");
+                                    errorDiv.className = "text-danger";
+                                    errorDiv.innerText = msg;
+                                    input.insertAdjacentElement("afterend", errorDiv);
+                                });
+                            }
+                        }
+                    }
+                }
+            });
+        });
+
+
+        // Fade out do alerta
+        window.addEventListener("DOMContentLoaded", () => {
+            const flash = document.getElementById("mensagem-flash");
+
+            if (flash) {
+                // Espera 2 segundos antes de começar o fade
+                setTimeout(() => {
+                    flash.classList.add("fade-out");
+
+                    // Depois do fade (0.5s), remove a div do DOM
+                    setTimeout(() => {
+                        flash.remove();
+                    }, 500);
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

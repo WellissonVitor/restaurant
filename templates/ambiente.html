@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Fazer Reserva
+{% endblock %}
+
+{% block main %}
+
+    <div class="container-xxl p-0 mt-5">
+        <div class="row g-0 text-white bg-transparent">
+            <h5 class="col-12 text-center">Escolha o ambiente</h5>
+        </div>
+        <form method="POST">
+            {{ form_ambiente.hidden_tag() }}
+            <div class="row g-0 text-white bg-transparent">
+                <!-- Radio button Salão -->
+                <input class="d-none" type="radio" id="salao" name="ambiente_escolhido" value="Salão" {% if form_ambiente.ambiente_escolhido.data == 'Salão' %} checked {% endif %}>
+                <label class="col-12 col-lg-4 p-lg-1 d-flex mt-3" for="salao">
+                    <div class="d-flex flex-column w-100">
+                        <h5 class="text-center mb-4">Salão</h5>
+                        <img src="/static/playground.jpg" alt="" class="img-fluid object-fit-cover rounded h-100 destaque-imagem">
+                        <p>Ambiente aconchegante com temperaturas climatizadas. Conta com espaço kids, ideal para comemorações de anivesário infantil.</p>
+                    </div>
+                </label>
+
+                <!-- Radio button Deck -->
+                <input class="d-none" type="radio" id="deck" name="ambiente_escolhido" value="Deck" {% if form_ambiente.ambiente_escolhido.data == 'Deck' %} checked {% endif %}>
+                <label class="col-12 col-lg-4 p-lg-1 d-flex mt-3" for="deck">
+                    <div class="d-flex flex-column w-100">
+                        <h5 class="text-center mb-4">Deck</h5>
+                        <img src="/static/deck.jpg" alt="" class="img-fluid object-fit-cover rounded h-100 destaque-imagem">
+                        <p>Espaço aberto e arejado com paredão de pedra, perfeito para montagem de paineis comemorativos. Sem corredores e menor movimentação que o salão</p>
+                    </div>
+                </label>
+
+                <!-- Radio button Varanda -->
+                <input class="d-none" type="radio" id="varanda" name="ambiente_escolhido" value="Varanda" {% if form_ambiente.ambiente_escolhido.data == 'Varanda' %} checked {% endif %}>
+                <label class="col-12 col-lg-4 p-lg-1 d-flex mt-3" for="varanda">
+                    <div class="d-flex flex-column w-100">
+                        <h5 class="text-center mb-4">Varanda</h5>
+                        <img src="/static/playground.jpg" alt="" class="img-fluid object-fit-cover rounded h-100 destaque-imagem">
+                        <p>A menor quantidade de mesas torna esse espaço ideal para casais e pequenas famílias. Isolado do salão e deck, você pode contar com maior privacidade.</p>
+                    </div>
+                </label>
+            </div>
+
+            <div class="mb-3 mt-3">
+                {{ form_ambiente.submit(class="btn btn-dark m-0") }}
+            </div>
+        </form>
+    </div>
+
+{% endblock %}

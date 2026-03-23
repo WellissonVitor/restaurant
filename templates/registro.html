@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Registro
+{% endblock %}
+
+{% block main %}
+
+    <div class="container-xxl mt-5">
+        <div class="row text-white">
+            <h2 class="mb-4 text-center col-12">Criar Conta</h2>
+            <form class="col-12 col-lg-6 m-auto" method="POST" novalidate>
+                {{ form_registro.hidden_tag() }}
+
+                <div class="mb-3">
+                    {{ form_registro.nome.label(class="form-label") }}
+                    {{ form_registro.nome(class="form-control col-12 col-lg-6", placeholder="Digite seu nome") }}
+                    {% for error in form_registro.nome.errors %}
+                        <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="mb-3">
+                    {{ form_registro.telefone.label(class="form-label") }}
+                    {{ form_registro.telefone(id="telefone", class="form-control", placeholder="Digite seu telefone") }}
+                    {% for error in form_registro.telefone.errors %}
+                        <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="mb-3">
+                    {{ form_registro.email.label(class="form-label") }}
+                    {{ form_registro.email(class="form-control", placeholder="Digite seu email") }}
+                    {% for error in form_registro.email.errors %}
+                        <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="mb-3">
+                    {{ form_registro.senha.label(class="form-label") }}
+                    {{ form_registro.senha(class="form-control", placeholder="Digite sua senha") }}
+                    {% for error in form_registro.senha.errors %}
+                        <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="mb-3">
+                    {{ form_registro.confirmar_senha.label(class="form-label") }}
+                    {{ form_registro.confirmar_senha(class="form-control", placeholder="Confirme sua senha") }}
+                    {% for error in form_registro.confirmar_senha.errors %}
+                        <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                {{ form_registro.submit(class="btn btn-dark") }}
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Função para formatar o campo telefone
+        function formatarTelefone(valor) {
+            // Remove tudo que não é número
+            valor = valor.replace(/\D/g, "");
+
+            // Formato para celulares com 9 dígitos ou fixo com 8
+            if (valor.length > 10) {
+                valor = valor.replace(/^(\d{2})(\d{5})(\d{4}).*/, "($1) $2-$3");
+            } else if (valor.length > 9) {
+                valor = valor.replace(/^(\d{2})(\d{4})(\d{4}).*/, "($1) $2-$3");
+            } else if (valor.length > 2) {
+                valor = valor.replace(/^(\d{2})(\d+)/, "($1) $2");
+            } else {
+                valor = valor.replace(/^(\d*)/, "($1");
+            }
+
+            return valor;
+        }
+
+        // Aplica a máscara enquanto o usuário digita
+        const telefoneInput = document.getElementById("telefone");
+        telefoneInput.addEventListener("input", (e) => {
+            e.target.value = formatarTelefone(e.target.value);
+        });
+    </script>
+{% endblock %}

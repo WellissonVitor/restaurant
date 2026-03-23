@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block title %}
+
+    Trocar Senha
+
+{% endblock %}
+
+{% block main %}
+
+    <div class="container-xxl mt-5">
+        <div class="row text-white">
+                <h2 class="col-12 text-center">Trocar Senha</h2>
+                <form class="col-12 col-lg-6 m-auto" method="POST" novalidate>
+                    {{ form_trocar_senha.hidden_tag() }}
+
+                    <div class="mb-3">
+                        {{ form_trocar_senha.senha.label(class="form-label") }}
+                        {{ form_trocar_senha.senha(class="form-control", placeholder="Digite a senha atual")}}
+                        {% for error in form_trocar_senha.senha.errors %}
+                            <div class="text-danger">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form_trocar_senha.nova_senha.label(class="form-label") }}
+                        {{ form_trocar_senha.nova_senha(class="form-control", placeholder="Digite sua nova senha") }}
+                        {% for error in form_trocar_senha.nova_senha.errors %}
+                            <div class="text-danger">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form_trocar_senha.confirmar_senha.label(class="form-label") }}
+                        {{ form_trocar_senha.confirmar_senha(class="form-control", placeholder="Digite a senha novamente") }}
+                        {% for error in form_trocar_senha.confirmar_senha.errors %}
+                            <div class="text-danger"> {{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form_trocar_senha.submit(class="btn btn-dark") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ usuario }}
+                    </div>
+                </form>
+        </div>
+    </div>
+
+{% endblock %}

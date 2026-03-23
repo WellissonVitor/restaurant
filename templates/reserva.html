@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Fazer Reserva
+{% endblock %}
+
+{% block main %}
+
+    <div class="container-xxl p-0 mt-5">
+        <div class="row g-0 text-white bg-transparent">
+            <h5 class="col-12 text-center">Escolha o ambiente</h5>
+        </div>
+        <form class="col-12 col-lg-6 m-auto text-white" method="POST">
+            {{ form_reserva.hidden_tag() }}
+            {{ form_reserva.ambiente_escolhido(type="hidden")}}
+
+            <div class="mb-3">
+                {{ form_reserva.nome.label(class="form-label") }}
+                {{ form_reserva.nome(class="form-control", placeholder="Digite o nome do responsável pela reserva") }}
+                {% for error in form_reserva.nome.errors %}
+                    <div class="text-danger"> {{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form_reserva.num_pessoas.label(class="form-label") }}
+                {{ form_reserva.num_pessoas(class="form-control", placeholder="Digite o número de pessoas") }}
+                {% for error in form_reserva.num_pessoas.errors %}
+                    <div class="text-danger"> {{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form_reserva.data_reserva.label(class="form-label") }}
+                {{ form_reserva.data_reserva(class="form-control", type="date") }}
+                {% for error in form_reserva.data_reserva.errors %}
+                    <div class="text-danger"> {{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form_reserva.hora_reserva.label(class="form-label") }}
+                {{ form_reserva.hora_reserva(class="form-control", type="time") }}
+                {% for error in form_reserva.hora_reserva.errors %}
+                    <div class="text-danger"> {{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form_reserva.aniversariante() }}
+                {{ form_reserva.aniversariante.label }}
+            </div>
+
+            {{ form_reserva.submit(class="btn btn-dark") }}
+        </form>
+    </div>
+
+{% endblock %}

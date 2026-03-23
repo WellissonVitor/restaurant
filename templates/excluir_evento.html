@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Excluir Evento
+{% endblock %}
+
+{% block main %}
+    
+    <div class="container-xxl p-0 mt-5">
+        <div class="row">
+            <h5 class="mb-4 col-12 text-white text-center">EXCLUIR EVENTO</h5>
+        </div>
+        <div class="scroll-mobile mt-3 overflow-y-hidden">
+            <div class="text-white row row-cols-1 row-cols-lg-4 flex-nowrap flex-lg-wrap g-0 g-lg-1 bg-transparent">
+                {% for evento in eventos %}
+                    <div class="col card-height mb-1">
+                        <div class="card visible bg-transparent border-0 h-100">
+                            <img src="/static/eventos/{{ evento.arquivo }}" alt="" class="card-img-top h-100 object-fit-cover rounded">
+                            <div class="card-body p-0 pt-3">
+                                <form method="POST">
+                                    {{ form_excluir_evento.hidden_tag() }}
+                                    <div class="mb-3">
+                                        <input type="hidden" name="evento_id" value="{{ evento.id }}">
+                                        <input type="hidden" name="evento_arquivo" value="{{ evento.arquivo }}">
+                                        {{ form_excluir_evento.submit(class="btn btn-dark m-0") }}
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

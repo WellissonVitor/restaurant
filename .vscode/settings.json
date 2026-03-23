@@ -1,0 +1,12 @@
+{
+  "python.pythonPath": ".venv/bin/python",
+  "python.envFile": "${workspaceFolder}/.env"
+}
+
+{
+  "python.pythonPath": ".venv/bin/python",
+  "terminal.integrated.env.linux": {
+    "VIRTUAL_ENV": "${workspaceFolder}/.venv",
+    "PATH": "${workspaceFolder}/.venv/bin:${env:PATH}"
+  }
+}

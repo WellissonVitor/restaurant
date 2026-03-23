@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Painel de administração
+{% endblock %}
+
+{% block main %}
+
+    <div class="container-xxl mt-5">
+        <div class="row text-white">
+            <!-- Postar Evento -->
+            <div class="col-12 col-lg-6">
+                <div class="mb-3">
+                    <h2 class="text-center">Postar Evento</h2>
+                </div>
+                <form action="/administrativo" method="POST" class="bg-transparent text-white mb-5" enctype="multipart/form-data">
+                    {{ form_evento.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form_evento.arquivo.label(class="form-label") }}
+                        {{ form_evento.arquivo(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        <button type="submit" name="evento" class="btn btn-dark mt-3">Postar Evento</button>
+                    </div>
+                </form>
+            </div>
+            <!-- Postar Depoimento -->
+            <div class="col-12 col-lg-6">
+                <div class="mb-3">
+                    <h2 class="text-center">Postar Depoimento</h2>
+                </div>
+                <form action="/administrativo" method="POST" class="bg-transparent text-white mb-5" enctype="multipart/form-data">
+                    {{ form_depoimento.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form_depoimento.arquivo.label(class="form-label") }}
+                        {{ form_depoimento.arquivo(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        <button type="submit" name="depoimento" class="btn btn-dark mt-3">Postar Depoimento</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Área das reservas -->
+    <div class="container-xxl mt-2">
+        <div class="row">
+            <h5 class="col-12 text-white text-center w-100">Reservas</h5>
+            {% for reserva in reservas %}
+                <div class="col-12 col-lg-3 mb-4 text-white">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ reserva.nome }}</h5>
+                            <p class="card-text">Número de pessoas: {{ reserva.num_pessoas }}</p>
+                            <p class="card-text">Ambiente: {{ reserva.ambiente }}</p>
+                            <p class="card-text">Data: {{ reserva.data_hora.strftime("%d/%m/%Y") }}</p>
+                            <p class="card-text">Hora: {{ reserva.data_hora.strftime("%H:%M") }}</p>
+                            <p class="card-subtitle">Aniversariente: {% if reserva.aniversariente == 0 %} Sim {% else %} Não {% endif %}</p>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="col-12 col-lg-6 text-white text-center m-auto">
+                    <div class="card bg-transparent">
+                        <div class="card-body">
+                            <p class="text-center text-white">Nenhuma reserva encontrada.</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+{% endblock %}

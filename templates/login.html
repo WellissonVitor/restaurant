@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+
+{% block main %}
+
+    <div class="container mt-5 text-white">
+        <h2 class="mb-4">LogIn</h2>
+        <form method="POST" novalidate>
+            {{ form_login.hidden_tag() }}
+            <div class="mb-3">
+                {{ form_login.email.label(class="form-label") }}
+                {{ form_login.email(class="form-control", placeholder="Digite seu email") }}
+                {% for error in form_login.email.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form_login.senha.label(class="form-label") }}
+                {{ form_login.senha(class="form-control", placeholder="Digite sua senha") }}
+                {% for error in form_login.senha.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+            {{ form_login.submit(class="btn btn-dark") }}
+        </form>
+    </div>
+
+{% endblock %}
